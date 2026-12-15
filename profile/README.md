@@ -21,7 +21,7 @@ A JavaScript/TypeScript toolkit for **Arazzo**, the OpenAPI Initiative's specifi
   <a href="https://www.openapis.org/"><img height="36" alt="OpenAPI" src="https://raw.githubusercontent.com/usearazzo/.github/main/profile/assets/openapi-logo.png" /></a>
 </div>
 
-## What it does
+## How it works
 
 Plenty of tools will tell you whether an [Arazzo](https://spec.openapis.org/arazzo/latest.html) document is well formed. Far fewer will run it. UseArazzo does both, and tells you what happened:
 
@@ -64,11 +64,28 @@ Lower-level packages are published for anyone building Arazzo tooling of their o
 
 ## Why UseArazzo
 
-A single API call is a solved problem, and everything above it isn't. OpenAPI describes endpoints, but not the order you call them in, what you carry between them, or when you're done. Agent frameworks improvise that order at runtime, and improvisation is exactly what you don't want in production. UseArazzo fills the gap with [Arazzo](https://spec.openapis.org/arazzo/latest.html), the OpenAPI Initiative's specification for multi-step API workflows:
+Making one API call is easy. OpenAPI describes it, and your tools do the rest.
 
-- **Deterministic execution** — a workflow that ran yesterday runs the same today. Agents get autonomy at the decision boundary, not inside the steps.
-- **The standard is the product** — Arazzo implemented as specified, with contributions upstream rather than a private dialect only our tools understand.
-- **Portable artifacts** — plain Arazzo documents in your repository, driven from the CLI, your CI pipeline, or an agent. If you stop using the toolkit, your workflows keep working.
+Real tasks take several calls. To refund a customer, you find the order, look up its payment, and issue the refund. Something has to know which call comes first, what to pass to the next one, and when the job is done.
+
+Today that knowledge sits in a script, in someone's head, or in an AI agent that works it out again on every run. It is rarely reviewed, and when the API changes, it breaks quietly.
+
+With UseArazzo, the workflow is a plain [Arazzo](https://spec.openapis.org/arazzo/latest.html) document in your repository. If you stop using the toolkit, your workflows keep working. The toolkit gives you:
+
+| Feature | What it means |
+| :------ | :------------ |
+| [**Deterministic&nbsp;execution**](https://usearazzo.com/runner/#handles) | Every run follows the workflow as you wrote it, branches and retries included. |
+| [**OpenAPI-driven&nbsp;requests**](https://usearazzo.com/docs/runner/connecting-to-apis/) | Name the operation, and the Runner builds the request from the OpenAPI description you already have. |
+| [**Workflow&nbsp;validation**](https://usearazzo.com/validator/#checks) | One command finds mistakes before any request is sent, each with its line and column. |
+| [**Step-by-step&nbsp;trace**](https://usearazzo.com/docs/runner/workflows/#result) | See which steps ran, which criteria passed or failed, how many attempts it took, and how long each one lasted. |
+| [**CI/CD&nbsp;integration**](https://usearazzo.com/cli/#ci) | A broken document or a failed workflow fails the job. No plugin is needed. |
+| [**Environment&nbsp;switching**](https://usearazzo.com/docs/cli/#run-servers) | Run the same workflow against a local, staging, or production server. The document stays as it is. |
+| [**Credential&nbsp;isolation**](https://usearazzo.com/docs/runner/connecting-to-apis/#authentication) | Each API in a workflow gets its own credentials, and no other API ever sees them. |
+| [**Secret&nbsp;masking**](https://usearazzo.com/docs/cli/#run-secrets) | The CLI prints credentials and passwords as `REDACTED`, on screen and in report files. |
+| [**Retries&nbsp;and&nbsp;branching**](https://usearazzo.com/docs/runner/workflows/#control-flow) | Retry a failed step, jump to another one, or end early. The rules live in the workflow, not in your code. |
+| [**Composable&nbsp;workflows**](https://usearazzo.com/docs/runner/workflows/#composing) | Keep shared steps, such as a login, in a workflow of their own, and call it from any other. |
+| [**OpenTelemetry&nbsp;tracing**](https://usearazzo.com/docs/runner/observability/#opentelemetry) | Each workflow and each step becomes a span in the tracing you already have. |
+| [**CLI&nbsp;and&nbsp;library**](https://usearazzo.com/docs/#packages) | Start with one `npx` command, then call the same Validator and Runner from JavaScript or TypeScript. |
 
 ### Free and open source
 
