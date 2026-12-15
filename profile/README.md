@@ -21,14 +21,6 @@ A JavaScript/TypeScript toolkit for **Arazzo**, the OpenAPI Initiative's specifi
   <a href="https://www.openapis.org/"><img height="36" alt="OpenAPI" src="https://raw.githubusercontent.com/usearazzo/.github/main/profile/assets/openapi-logo.png" /></a>
 </div>
 
-## How it works
-
-Plenty of tools will tell you whether an [Arazzo](https://spec.openapis.org/arazzo/latest.html) document is well formed. Far fewer will run it. UseArazzo does both, and tells you what happened:
-
-1. **Validate** the document against the Arazzo specification.
-2. **Run** the workflow against live APIs.
-3. **Read the trace** of each step in run order: whether it succeeded, which action was selected, and how many attempts it took, alongside the workflow's outputs and final status. What happened at each step, not just a pass or fail at the end.
-
 Validate and run workflows from the command line with `@usearazzo/cli`, on your machine or in CI. Embed runs in your own code with `@usearazzo/runner`.
 
 ```sh
@@ -37,30 +29,6 @@ npx @usearazzo/cli run-workflow https://usearazzo.com/petstore-order.arazzo.yaml
 ```
 
 <a href="https://usearazzo.com/cli/"><img alt="usearazzo run-workflow runs authenticateAndOrderPet from the Petstore order document against the public Petstore: all five steps pass their success criteria and the workflow completes" src="https://raw.githubusercontent.com/usearazzo/arazzo-toolkit/main/packages/cli/assets/run-workflow-demo.svg"></a>
-
-The toolkit is pre-1.0 and APIs may change before the stable release.
-
-### Validate and run workflows
-
-| Package                                                                                   | Description |
-|:------------------------------------------------------------------------------------------| :---------- |
-| [**CLI**](https://github.com/usearazzo/arazzo-toolkit/tree/main/packages/cli)             | `@usearazzo/cli` — one command-line interface across the toolchain: validate and run workflows on your machine and in CI. Start here. |
-| [**Validator**](https://github.com/usearazzo/arazzo-toolkit/tree/main/packages/validator) | `@usearazzo/validator` — the same validation the CLI runs, as a library: every violation against the Arazzo specification, with the location that caused it. |
-| [**Runner**](https://github.com/usearazzo/arazzo-toolkit/tree/main/packages/runner)       | `@usearazzo/runner` — executes workflows step by step: criteria evaluation, output mapping, failure actions, and retries, returning a per-step record of the run. Reach for it when you want execution embedded in your own program. |
-
-Lower-level packages are published for anyone building Arazzo tooling of their own:
-
-- [`@usearazzo/parser`](https://github.com/usearazzo/arazzo-toolkit/tree/main/packages/parser)
-- [`@usearazzo/resolver`](https://github.com/usearazzo/arazzo-toolkit/tree/main/packages/resolver)
-
-### Compatibility
-
-| Document | Versions | Validate | Run |
-| :------- | :------- | :------- | :-- |
-| Workflow Document: [Arazzo](https://spec.openapis.org/arazzo/latest.html) | [1.1.0](https://spec.openapis.org/arazzo/v1.1.0), [1.0.1](https://spec.openapis.org/arazzo/v1.0.1), [1.0.0](https://spec.openapis.org/arazzo/v1.0.0) | yes | yes |
-| Source Description: [OpenAPI](https://www.openapis.org/) | [3.2.x](https://spec.openapis.org/oas/v3.2.0), [3.1.x](https://spec.openapis.org/oas/v3.1.2), [3.0.x](https://spec.openapis.org/oas/v3.0.4), [2.0](https://spec.openapis.org/oas/v2.0) | yes | yes |
-| Source Description: [Arazzo](https://spec.openapis.org/arazzo/latest.html) | [1.1.0](https://spec.openapis.org/arazzo/v1.1.0), [1.0.1](https://spec.openapis.org/arazzo/v1.0.1), [1.0.0](https://spec.openapis.org/arazzo/v1.0.0) | yes | yes |
-| Source Description: [AsyncAPI](https://www.asyncapi.com/) | any | no | no |
 
 ## Why API workflows still get improvised
 
@@ -72,7 +40,7 @@ Today that knowledge sits in a script, in someone's head, or in an AI agent that
 
 ## Features
 
-With UseArazzo, the workflow is a plain [Arazzo](https://spec.openapis.org/arazzo/latest.html) document in your repository. If you stop using the toolkit, your workflows keep working. The toolkit gives you:
+With UseArazzo, the workflow is a plain [Arazzo](https://spec.openapis.org/arazzo/latest.html) document in your repository. The toolkit gives you:
 
 | Feature | What it means |
 | :------ | :------------ |
@@ -89,7 +57,58 @@ With UseArazzo, the workflow is a plain [Arazzo](https://spec.openapis.org/arazz
 | [**OpenTelemetry&nbsp;tracing**](https://usearazzo.com/docs/runner/observability/#opentelemetry) | Each workflow and each step becomes a span in the tracing you already have. |
 | [**CLI&nbsp;and&nbsp;library**](https://usearazzo.com/docs/#packages) | Start with one `npx` command, then call the same Validator and Runner from JavaScript or TypeScript. |
 
-Every package is free and open source under Apache 2.0. It all runs on your own machine or CI runner, with no account and no hosted service.
+## How it works
+
+Plenty of tools will tell you whether an [Arazzo](https://spec.openapis.org/arazzo/latest.html) document is well formed. Far fewer will run it. UseArazzo does both, and tells you what happened:
+
+1. **Validate** the document against the Arazzo specification.
+2. **Run** the workflow against live APIs.
+3. **Read the trace** of each step in run order: whether it succeeded, which action was selected, and how many attempts it took, alongside the workflow's outputs and final status. What happened at each step, not just a pass or fail at the end.
+
+## The tools
+
+Five packages, all on npm as alphas. The toolkit is pre-1.0, and APIs may change before the stable release.
+
+| Package                                                                                   | Description |
+|:------------------------------------------------------------------------------------------| :---------- |
+| [**CLI**](https://github.com/usearazzo/arazzo-toolkit/tree/main/packages/cli)             | `@usearazzo/cli` — one command-line interface across the toolchain: validate and run workflows on your machine and in CI. Start here. |
+| [**Validator**](https://github.com/usearazzo/arazzo-toolkit/tree/main/packages/validator) | `@usearazzo/validator` — the same validation the CLI runs, as a library: every violation against the Arazzo specification, with the location that caused it. |
+| [**Runner**](https://github.com/usearazzo/arazzo-toolkit/tree/main/packages/runner)       | `@usearazzo/runner` — executes workflows step by step: criteria evaluation, output mapping, failure actions, and retries, returning a per-step record of the run. Reach for it when you want execution embedded in your own program. |
+
+Lower-level packages are published for anyone building Arazzo tooling of their own:
+
+- [`@usearazzo/parser`](https://github.com/usearazzo/arazzo-toolkit/tree/main/packages/parser)
+- [`@usearazzo/resolver`](https://github.com/usearazzo/arazzo-toolkit/tree/main/packages/resolver)
+
+## Compatibility
+
+| Document | Versions | Validate | Run |
+| :------- | :------- | :------- | :-- |
+| Workflow Document: [Arazzo](https://spec.openapis.org/arazzo/latest.html) | [1.1.0](https://spec.openapis.org/arazzo/v1.1.0), [1.0.1](https://spec.openapis.org/arazzo/v1.0.1), [1.0.0](https://spec.openapis.org/arazzo/v1.0.0) | yes | yes |
+| Source Description: [OpenAPI](https://www.openapis.org/) | [3.2.x](https://spec.openapis.org/oas/v3.2.0), [3.1.x](https://spec.openapis.org/oas/v3.1.2), [3.0.x](https://spec.openapis.org/oas/v3.0.4), [2.0](https://spec.openapis.org/oas/v2.0) | yes | yes |
+| Source Description: [Arazzo](https://spec.openapis.org/arazzo/latest.html) | [1.1.0](https://spec.openapis.org/arazzo/v1.1.0), [1.0.1](https://spec.openapis.org/arazzo/v1.0.1), [1.0.0](https://spec.openapis.org/arazzo/v1.0.0) | yes | yes |
+| Source Description: [AsyncAPI](https://www.asyncapi.com/) | any | no | no |
+
+## Enterprise ready
+
+For teams where security, compliance, and operational independence are not negotiable:
+
+- **Your documents never leave your environment.** Validation and runs happen on your own machine or CI runner. There is no account, no hosted service, and no telemetry. The only network calls are to the documents you name and the APIs your workflow calls.
+- **Open to audit, line by line.** Every package and the pipeline that releases it are Apache 2.0, in one public repository.
+- **Signed releases for regulated supply chains.** Every release is built and signed by GitHub Actions. Each package carries Sigstore-signed provenance at SLSA Build Level 3 and a signed SPDX Software Bill of Materials. One command verifies what is installed.
+- **An open standard, no lock-in.** Workflows are plain Arazzo documents, kept in your own repository. They stay portable, even if you leave UseArazzo.
+
+The [security page](https://usearazzo.com/security/) covers what is sent where and how to verify a release.
+
+## Community
+
+UseArazzo is free to use and built in the open under Apache 2.0. Contributions, issues, and questions are welcome.
+
+Questions, ideas, and bug reports belong in [Discussions](https://github.com/orgs/usearazzo/discussions). For anything else, reach the maintainers directly.
+
+- **Website**: https://usearazzo.com
+- **Email**: info@usearazzo.com
+- **Frequently asked questions**: https://usearazzo.com/#faq
 
 ## On the roadmap
 
@@ -107,13 +126,6 @@ Every package is free and open source under Apache 2.0. It all runs on your own 
 ## Who we are
 
 UseArazzo was founded by [Vladimir Gorej](https://vladimirgorej.com/) and [Francesco Tumanischvili](https://github.com/frantuma), two industry veterans with over 15 years of combined experience building and maintaining core tools in the Swagger/OpenAPI ecosystem.
-
-## Get in touch
-
-Questions, ideas, and bug reports belong in [Discussions](https://github.com/orgs/usearazzo/discussions). For anything else, reach the maintainers directly.
-
-- **Website**: https://usearazzo.com
-- **Email**: info@usearazzo.com
 
 ## Built on SpecLynx
 
