@@ -89,14 +89,7 @@ With UseArazzo, the workflow is a plain [Arazzo](https://spec.openapis.org/arazz
 | [**OpenTelemetry&nbsp;tracing**](https://usearazzo.com/docs/runner/observability/#opentelemetry) | Each workflow and each step becomes a span in the tracing you already have. |
 | [**CLI&nbsp;and&nbsp;library**](https://usearazzo.com/docs/#packages) | Start with one `npx` command, then call the same Validator and Runner from JavaScript or TypeScript. |
 
-### Free and open source
-
-<p align="left">
-  <img alt="Open source" src="https://img.shields.io/badge/Open_source-5E8A1F?style=for-the-badge" />
-  <img alt="Apache 2.0" src="https://img.shields.io/badge/Apache_2.0-5E8A1F?style=for-the-badge" />
-  <img alt="Runs locally" src="https://img.shields.io/badge/Runs_locally-17210D?style=for-the-badge" />
-  <img alt="No lock-in" src="https://img.shields.io/badge/No_lock--in-17210D?style=for-the-badge" />
-</p>
+Every package is free and open source under Apache 2.0. It all runs on your own machine or CI runner, with no account and no hosted service.
 
 ## On the roadmap
 
