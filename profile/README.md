@@ -62,13 +62,15 @@ Lower-level packages are published for anyone building Arazzo tooling of their o
 | Source Description: [Arazzo](https://spec.openapis.org/arazzo/latest.html) | [1.1.0](https://spec.openapis.org/arazzo/v1.1.0), [1.0.1](https://spec.openapis.org/arazzo/v1.0.1), [1.0.0](https://spec.openapis.org/arazzo/v1.0.0) | yes | yes |
 | Source Description: [AsyncAPI](https://www.asyncapi.com/) | any | no | no |
 
-## Why UseArazzo
+## Why API workflows still get improvised
 
 Making one API call is easy. OpenAPI describes it, and your tools do the rest.
 
 Real tasks take several calls. To refund a customer, you find the order, look up its payment, and issue the refund. Something has to know which call comes first, what to pass to the next one, and when the job is done.
 
 Today that knowledge sits in a script, in someone's head, or in an AI agent that works it out again on every run. It is rarely reviewed, and when the API changes, it breaks quietly.
+
+## Features
 
 With UseArazzo, the workflow is a plain [Arazzo](https://spec.openapis.org/arazzo/latest.html) document in your repository. If you stop using the toolkit, your workflows keep working. The toolkit gives you:
 
