@@ -99,6 +99,7 @@ For teams where security, compliance, and operational independence are not negot
 - **Open to audit, line by line.** Every package and the pipeline that releases it are Apache 2.0, in one public repository.
 - **Signed releases for regulated supply chains.** Every release is built and signed by GitHub Actions. Each package carries Sigstore-signed provenance at SLSA Build Level 3 and a signed SPDX Software Bill of Materials. One command verifies what is installed.
 - **An open standard, no lock-in.** Workflows are plain Arazzo documents, kept in your own repository. They stay portable, even if you leave UseArazzo.
+- **Runs on the Node.js you already have.** Every package runs on Node.js 18 and newer, so adopting UseArazzo never forces a runtime upgrade.
 
 The [security page](https://usearazzo.com/security/) covers what is sent where and how to verify a release.
 
