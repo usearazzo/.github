@@ -28,8 +28,6 @@ npx @usearazzo/cli run-workflow https://usearazzo.com/petstore-order.arazzo.yaml
   -w authenticateAndOrderPet --inputs '{"username":"theUser","password":"12345"}'
 ```
 
-You need Node.js 18 or newer, and 22.15 or newer is recommended.
-
 <a href="https://usearazzo.com/cli/"><img alt="usearazzo run-workflow runs authenticateAndOrderPet from the Petstore order document against the public Petstore: all five steps pass their success criteria and the workflow completes" src="https://raw.githubusercontent.com/usearazzo/arazzo-toolkit/main/packages/cli/assets/run-workflow-demo.svg"></a>
 
 ## Why API workflows still get improvised
